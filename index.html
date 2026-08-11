@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daddy's Home — Kiosk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="kiosk">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Daddy's Home logo" class="site-logo">
+      <div class="eyebrow">Now roasting</div>
+    <h1><span class="daddys">Daddy's</span>
+       <span class="home">Home</span></h1>
+      <p class="tagline">daddy's special coffee &amp; tea, snacks ...</p>
+      <svg class="pour" viewBox="0 0 220 20" preserveAspectRatio="none">
+        <path d="M0 10 C 30 18, 60 2, 110 10 C 150 18, 190 2, 220 10" fill="none" stroke="#C49837" stroke-width="1.5" opacity="0.65"/>
+      </svg>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="Menu categories"></nav>
+
+    <div class="sidebar-foot">
+      <p>Tap a category, then tap an item to add it to your order.</p>
+    </div>
+  </aside>
+
+  <main class="menu-pane">
+    <div class="menu-scroll" id="menu"></div>
+  </main>
+
+  <aside class="order-pane">
+    <div class="order-head">
+      <h2>Your order</h2>
+      <span class="order-count" id="cart-count">0 items</span>
+    </div>
+
+    <div class="order-body" id="drawerBody">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-mark" aria-hidden="true"></div>
+        <p>Nothing here yet.<br>Tap a category to start.</p>
+      </div>
+      <div class="order-rows" id="orderRows"></div>
+    </div>
+
+    <div class="order-foot">
+      <div class="foot-row"><span>Subtotal</span><span id="foot-subtotal">₹0</span></div>
+      <div class="foot-row total"><span>Total</span><span id="foot-total">₹0</span></div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>Place order</button>
+    </div>
+  </aside>
+
+  <div class="confirm" id="confirm" role="alertdialog" aria-labelledby="confirmTitle">
+    <div class="confirm-card">
+      <div class="mark" id="confirmMark">
+        <img src="assets/logo2.png" alt="" class="confirm-logo"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mark-fallback',textContent:'✓'}))" />
+      </div>
+      <h2 id="confirmTitle">Order placed</h2>
+      <p>Your order is being pulled fresh.<br>We'll call your name at the counter.</p>
+      <div class="order-no" id="orderNo">ORDER #—</div>
+      <button class="checkout-btn" id="newOrderBtn">Start new order</button>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
